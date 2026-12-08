@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-101829-248C-KarpZhangPochhammerRatioLogConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $y=(y_k)_{k\\ge0}$ be a log-concave real sequence in the sense of Definition 1.1. Define the formal series\n\n$$\\widetilde y(\\mu;x)=\\sum_{k=0}^{\\infty}y_k\\,\\frac{(2\\mu)_k}{(\\mu)_k\\,k!}\\,x^k.$$\n\nIs this series coefficientwise log-concave on $\\mu>0$? Equivalently, for every real $\\mu>0$ and all nonnegative real shifts $\\alpha,\\beta$, is the coefficient of $x^m$ in\n\n$$\\widetilde y(\\mu+\\alpha;x)\\widetilde y(\\mu+\\beta;x)-\\widetilde y(\\mu;x)\\widetilde y(\\mu+\\alpha+\\beta;x)$$\n\nnonnegative for every integer $m\\ge0$?",
+          "title": "Karp–Zhang Conjecture 5.2 for the Pochhammer ratio series",
+          "value": "The conjecture asks whether the Pochhammer ratio transform of any log-concave input sequence yields a series whose generalized Turánian has nonnegative coefficients in every degree and for all nonnegative parameter shifts."
+        },
+        "zh": {
+          "statement": "设 $y=(y_k)_{k\\ge0}$ 为定义 1.1 意义下的对数凹实数列。定义形式幂级数\n\n$$\\widetilde y(\\mu;x)=\\sum_{k=0}^{\\infty}y_k\\,\\frac{(2\\mu)_k}{(\\mu)_k\\,k!}\\,x^k.$$\n\n该级数在 $\\mu>0$ 上是否逐系数对数凹？等价地，对任意实数 $\\mu>0$、非负实数位移 $\\alpha,\\beta$ 及非负整数 $m$，下式中 $x^m$ 的系数是否都非负？\n\n$$\\widetilde y(\\mu+\\alpha;x)\\widetilde y(\\mu+\\beta;x)-\\widetilde y(\\mu;x)\\widetilde y(\\mu+\\alpha+\\beta;x).$$",
+          "title": "Karp–Zhang 猜想 5.2 的 Pochhammer 比值级数",
+          "value": "猜想询问 Pochhammer 比值变换是否使任意对数凹输入数列生成的形式级数，在所有非负参数位移下的广义 Turán 差式中每个系数均非负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitrii Karp",
+          "Yi Zhang"
+        ],
+        "locator": "arXiv:2305.09029v3, §5, Conjecture 5.2, p. 12, reciprocal Pochhammer series. See also Definition 1.1, p. 2, and equation (2), p. 1.",
+        "path": "README.md",
+        "prior_credit": "Karp and Zhang posed the assertion and reported numerical evidence. The TrureTuring development at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the full reciprocal-series assertion in Lean as D5.S3.Analytic.KarpZhangReciprocal.Result.reciprocal_half.",
+        "revision": "280cfdd8908f786c18ae1a2e7333fb49087eb812",
+        "sha256": "1fac97cfed989f7972140293e5e3d30c075cc7c2b0febf69d728f084335e9910"
+      },
+      "state": "preparing",
+      "target_digest": "1128978f2600537c8f2c7071e038d62e71a4a56e074fcd46477ee42222c93fa7"
+    }
+  }
 }
