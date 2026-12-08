@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sequence may start with zeros. Nontriviality only demands a nonzero term somewhere.",
+      "clause": "nonnegative-nontrivial-real-sequence",
+      "conclusion": "The coefficient claim applies to all admissible sequences.",
+      "definitions": "Definition 1.1 uses nonnegative, nontrivial real sequences.",
+      "dependencies": "Mathlib ascPochhammer evaluated over ℝ, Nat.factorial, real arithmetic and Finset.range. The target itself imports Mathlib.",
+      "hypotheses": "Nonnegativity and nontriviality agree with the two opening conditions in Definition 1.1.",
+      "nonvacuity": "The constant sequence yₖ=1 satisfies all conditions. At μ=α=β=1 and m=2, the coefficient is 1/12, using c₀(t)=1, c₁(t)=2 and c₂(t)=(2t+1)/(t+1).",
+      "quantifiers": "For every y : ℕ → ℝ, all its entries are nonnegative and some entry is nonzero.",
+      "scope_and_credit": "This target is the assertion for the first series ỹ in the displayed formulas preceding Conjecture 5.2. The conjecture also includes a separate assertion for the Gamma-ratio series ŷ. Dmitrii Karp and Yi Zhang posed the two assertions in arXiv:2305.09029v1 (2023). In the cited v3, §5, Conjecture 5.2, p. 12, they report numerical evidence for both. The TrureTuring proof of the reciprocal Pochhammer assertion is reciprocal_half at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the lower neighbor is y₀. The paper starts the adjacent inequalities at k=1.",
+      "clause": "adjacent-inequality",
+      "conclusion": "This is exactly the adjacent log-concavity condition in Definition 1.1.",
+      "definitions": "The square and adjacent product are inequalities over ℝ.",
+      "dependencies": "Mathlib ascPochhammer evaluated over ℝ, Nat.factorial, real arithmetic and Finset.range. The target itself imports Mathlib.",
+      "hypotheses": "The lower bound on k makes natural subtraction agree with integer k−1.",
+      "nonvacuity": "The constant sequence yₖ=1 satisfies all conditions. At μ=α=β=1 and m=2, the coefficient is 1/12, using c₀(t)=1, c₁(t)=2 and c₂(t)=(2t+1)/(t+1).",
+      "quantifiers": "The inequality is required at each natural k≥1.",
+      "scope_and_credit": "This target is the assertion for the first series ỹ in the displayed formulas preceding Conjecture 5.2. The conjecture also includes a separate assertion for the Gamma-ratio series ŷ. Dmitrii Karp and Yi Zhang posed the two assertions in arXiv:2305.09029v1 (2023). In the cited v3, §5, Conjecture 5.2, p. 12, they report numerical evidence for both. The TrureTuring proof of the reciprocal Pochhammer assertion is reciprocal_half at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both branches may hold. The backward branch includes sequence index zero via i=N.",
+      "clause": "interval-support",
+      "conclusion": "This is the precise last condition of Definition 1.1.",
+      "definitions": "The disjunction is outside the offset quantifiers, as in the interval-support convention.",
+      "dependencies": "Mathlib ascPochhammer evaluated over ℝ, Nat.factorial, real arithmetic and Finset.range. The target itself imports Mathlib.",
+      "hypotheses": "The second branch is restricted to i≤N. Together the branches prohibit a zero between nonzero terms.",
+      "nonvacuity": "The constant-one sequence has no zero indices. A sequence supported at a single index also meets the condition.",
+      "quantifiers": "At each natural zero index N, all offsets on one side satisfy the zero requirement.",
+      "scope_and_credit": "This target is the assertion for the first series ỹ in the displayed formulas preceding Conjecture 5.2. The conjecture also includes a separate assertion for the Gamma-ratio series ŷ. Dmitrii Karp and Yi Zhang posed the two assertions in arXiv:2305.09029v1 (2023). In the cited v3, §5, Conjecture 5.2, p. 12, they report numerical evidence for both. The TrureTuring proof of the reciprocal Pochhammer assertion is reciprocal_half at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rising factorial and factorial at k=0 both equal one. For t>0 no denominator vanishes.",
+      "clause": "reciprocal-pochhammer-weights",
+      "conclusion": "Multiplying the Lean coefficient by yₖ gives exactly the coefficient of xᵏ in the first §5 display above Conjecture 5.2.",
+      "definitions": "The numerator uses the rising factorial at 2t. The denominator uses the rising factorial at t times k!.",
+      "dependencies": "Mathlib ascPochhammer evaluated over ℝ, Nat.factorial, real arithmetic and Finset.range. The target itself imports Mathlib.",
+      "hypotheses": "Positive μ and nonnegative shifts entail positive t at each of the four evaluations appearing in the target.",
+      "nonvacuity": "The constant sequence yₖ=1 satisfies all conditions. At μ=α=β=1 and m=2, the coefficient is 1/12, using c₀(t)=1, c₁(t)=2 and c₂(t)=(2t+1)/(t+1).",
+      "quantifiers": "Every natural index k and each positive evaluation parameter t occur in the formal series.",
+      "scope_and_credit": "This target is the assertion for the first series ỹ in the displayed formulas preceding Conjecture 5.2. The conjecture also includes a separate assertion for the Gamma-ratio series ŷ. Dmitrii Karp and Yi Zhang posed the two assertions in arXiv:2305.09029v1 (2023). In the cited v3, §5, Conjecture 5.2, p. 12, they report numerical evidence for both. The TrureTuring proof of the reciprocal Pochhammer assertion is reciprocal_half at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero has zero Turánian since c₀(t)=1. A zero shift makes the two products equal, with k ↦ m−k exchanging the finite Cauchy factors when needed. The base parameter is strictly positive throughout.",
+      "clause": "turanian-cauchy-coefficient",
+      "conclusion": "The formal coefficient of the source's generalized Turánian equals turanianCoeff y μ α β m.",
+      "definitions": "Equation (2) subtracts the two products in the displayed order. A Cauchy coefficient pairs k with m−k and permits factoring out yₖyₘ₋ₖ.",
+      "dependencies": "Mathlib ascPochhammer evaluated over ℝ, Nat.factorial, real arithmetic and Finset.range. The target itself imports Mathlib.",
+      "hypotheses": "The same sequence y is used at every parameter. Each sum is finite.",
+      "nonvacuity": "The constant sequence yₖ=1 satisfies all conditions. At μ=α=β=1 and m=2, the coefficient is 1/12, using c₀(t)=1, c₁(t)=2 and c₂(t)=(2t+1)/(t+1).",
+      "quantifiers": "In every natural degree m the sum runs over all k from 0 to m inclusive.",
+      "scope_and_credit": "This target is the assertion for the first series ỹ in the displayed formulas preceding Conjecture 5.2. The conjecture also includes a separate assertion for the Gamma-ratio series ŷ. Dmitrii Karp and Yi Zhang posed the two assertions in arXiv:2305.09029v1 (2023). In the cited v3, §5, Conjecture 5.2, p. 12, they report numerical evidence for both. The TrureTuring proof of the reciprocal Pochhammer assertion is reciprocal_half at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero has zero Turánian since c₀(t)=1. A zero shift makes the two products equal, with k ↦ m−k exchanging the finite Cauchy factors when needed. The base parameter is strictly positive throughout.",
+      "clause": "all-shifts-all-degrees-nonnegative",
+      "conclusion": "Every Turánian coefficient is weakly nonnegative, including the constant coefficient.",
+      "definitions": "The paragraph following equation (2) defines coefficientwise log-concavity by nonnegative coefficients.",
+      "dependencies": "Mathlib ascPochhammer evaluated over ℝ, Nat.factorial, real arithmetic and Finset.range. The target itself imports Mathlib.",
+      "hypotheses": "The base parameter is strictly positive and the shifts are arbitrary nonnegative reals.",
+      "nonvacuity": "The constant sequence yₖ=1 satisfies all conditions. At μ=α=β=1 and m=2, the coefficient is 1/12, using c₀(t)=1, c₁(t)=2 and c₂(t)=(2t+1)/(t+1).",
+      "quantifiers": "For each qualifying y and each real μ>0, all real α,β≥0 and natural m are quantified.",
+      "scope_and_credit": "This target is the assertion for the first series ỹ in the displayed formulas preceding Conjecture 5.2. The conjecture also includes a separate assertion for the Gamma-ratio series ŷ. Dmitrii Karp and Yi Zhang posed the two assertions in arXiv:2305.09029v1 (2023). In the cited v3, §5, Conjecture 5.2, p. 12, they report numerical evidence for both. The TrureTuring proof of the reciprocal Pochhammer assertion is reciprocal_half at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ba5c36ceb1a8503b5312cff7ad855741b42ab6afd21f4b9082f13f68f1a395c",
+  "repository": "lean4human/L4H-20261208-101829-248C-KarpZhangPochhammerRatioLogConcavity",
+  "reviewer_operation": "site-review-pF9wyzFz5_OCv1JuJ9Gv1_2ZfkyAz-N13D-6W_unGrg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript's reciprocal series is the first displayed series above Conjecture 5.2 in arXiv:2305.09029v3, §5, p. 12. Its input conditions are exactly Definition 1.1, p. 2. The six pinned source and Lean clauses cover the full input sequence, the rising factorial ratio and factorial, the generalized Turánian from equation (2), all parameter and degree quantifiers, and the required sign. The formal coefficient expansion establishes their equivalence.",
+  "source_digest": "1fac97cfed989f7972140293e5e3d30c075cc7c2b0febf69d728f084335e9910",
+  "target_id": "proposition"
+}

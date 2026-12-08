@@ -24,6 +24,30 @@
           "value": "猜想询问 Pochhammer 比值变换是否使任意对数凹输入数列生成的形式级数，在所有非负参数位移下的广义 Turán 差式中每个系数均非负。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero has zero Turánian since c₀(t)=1. A zero shift makes the two products equal, with k ↦ m−k exchanging the finite Cauchy factors when needed. The base parameter is strictly positive throughout.",
+        "correspondence": {
+          "conclusion": "The generalized Turánian coefficient is nonnegative at every natural degree.",
+          "correspondence": "Expanding the finite coefficient at degree m in each product gives exactly turanianCoeff, with the same factors and factorials. The two language renderings describe the same formal series and sign.",
+          "definitions": "The first §5 display gives the reciprocal Pochhammer weight. Definition 1.1 gives all four clauses of IsLogConcave. Equation (2) gives the subtraction order and shifts for turanianCoeff.",
+          "hypotheses": "The sequence is real, nonnegative, nontrivial, adjacent log-concave, and supported on an integer interval. The base is μ>0 and the shifts are α,β≥0.",
+          "reviewer": "site-review-pF9wyzFz5_OCv1JuJ9Gv1_2ZfkyAz-N13D-6W_unGrg",
+          "scope": "This target is the assertion for the first series ỹ in the displayed formulas preceding Conjecture 5.2. The conjecture also includes a separate assertion for the Gamma-ratio series ŷ.",
+          "source_statement": "Dmitrii Karp and Yi Zhang, arXiv:2305.09029v3, §5, Conjecture 5.2, p. 12, the assertion for ỹ. Equation (2) and Definition 1.1 are on pp. 1–2."
+        },
+        "dependencies": "Mathlib ascPochhammer evaluated over ℝ, Nat.factorial, real arithmetic and Finset.range. The target itself imports Mathlib.",
+        "domains": "The sequence is indexed by ℕ and takes values in ℝ. μ, α and β are real, and m ranges over ℕ including zero. Formal Cauchy coefficients require no convergence hypothesis.",
+        "evidence": {
+          "audit_sha256": "b8e5db06306de078eaf1e4c48959cf5317ca5201fbb32835f03dc985683aa3f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9ba5c36ceb1a8503b5312cff7ad855741b42ab6afd21f4b9082f13f68f1a395c"
+        },
+        "nonvacuity": "The constant sequence yₖ=1 satisfies all conditions. At μ=α=β=1 and m=2, the coefficient is 1/12, using c₀(t)=1, c₁(t)=2 and c₂(t)=(2t+1)/(t+1).",
+        "preparer": "site-publication-280cfdd8908f786c18ae1a2e7333fb49087eb812",
+        "reviewer": "site-review-pF9wyzFz5_OCv1JuJ9Gv1_2ZfkyAz-N13D-6W_unGrg",
+        "source_sha256": "1fac97cfed989f7972140293e5e3d30c075cc7c2b0febf69d728f084335e9910",
+        "target_digest": "1128978f2600537c8f2c7071e038d62e71a4a56e074fcd46477ee42222c93fa7"
+      },
       "source": {
         "authors": [
           "Dmitrii Karp",
@@ -35,7 +59,7 @@
         "revision": "280cfdd8908f786c18ae1a2e7333fb49087eb812",
         "sha256": "1fac97cfed989f7972140293e5e3d30c075cc7c2b0febf69d728f084335e9910"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1128978f2600537c8f2c7071e038d62e71a4a56e074fcd46477ee42222c93fa7"
     }
   }

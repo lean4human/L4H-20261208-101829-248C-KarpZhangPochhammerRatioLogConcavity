@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The sequence $y$ is nonnegative and has at least one nonzero term.",
+      "id": "nonnegative-nontrivial-real-sequence",
+      "lean_fragment": "(∀ k, 0 ≤ y k) ∧\n  (∃ k, y k ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It satisfies $y_k^2\\ge y_{k-1}y_{k+1}$ for every integer $k\\ge1$.",
+      "id": "adjacent-inequality",
+      "lean_fragment": "(∀ k, 1 ≤ k → y (k - 1) * y (k + 1) ≤ y k ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whenever $y_N=0$, either $y_{N+i}=0$ for every integer $i\\ge0$ or $y_{N-i}=0$ for every integer $0\\le i\\le N$.",
+      "id": "interval-support",
+      "lean_fragment": "(∀ N, y N = 0 → (∀ i, y (N + i) = 0) ∨ (∀ i ≤ N, y (N - i) = 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\widetilde y(\\mu;x)=\\sum_{k=0}^{\\infty}y_k\\,\\frac{(2\\mu)_k}{(\\mu)_k\\,k!}\\,x^k.$$",
+      "id": "reciprocal-pochhammer-weights",
+      "lean_fragment": "(ascPochhammer ℝ k).eval (2 * t) /\n    ((ascPochhammer ℝ k).eval t * (k.factorial : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\widetilde y(\\mu+\\alpha;x)\\widetilde y(\\mu+\\beta;x)-\\widetilde y(\\mu;x)\\widetilde y(\\mu+\\alpha+\\beta;x)$$",
+      "id": "turanian-cauchy-coefficient",
+      "lean_fragment": "∑ k ∈ range (m + 1), y k * y (m - k) *\n    (KarpZhangRatio.coeff k (μ + α) * KarpZhangRatio.coeff (m - k) (μ + β) -\n      KarpZhangRatio.coeff k μ * KarpZhangRatio.coeff (m - k) (μ + α + β))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every real $\\mu>0$ and all nonnegative real shifts $\\alpha,\\beta$, is the coefficient of $x^m$ in",
+      "id": "all-shifts-all-degrees-nonnegative",
+      "lean_fragment": "∀ μ α β : ℝ, 0 < μ → 0 ≤ α → 0 ≤ β →\n      ∀ m : ℕ, 0 ≤ KarpZhangRatio.turanianCoeff y μ α β m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-280cfdd8908f786c18ae1a2e7333fb49087eb812",
+  "reading": {
+    "en": {
+      "contribution": "The proposition expresses the reciprocal-series assertion as finite Cauchy inequalities for every degree and all nonnegative real shifts.",
+      "credit": "Dmitrii Karp and Yi Zhang posed the two assertions in arXiv:2305.09029v1 (2023). In the cited v3, §5, Conjecture 5.2, p. 12, they report numerical evidence for both. The TrureTuring proof of the reciprocal Pochhammer assertion is reciprocal_half at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Karp and Zhang ask whether the Pochhammer ratio series preserves the log-concavity of an input sequence as nonnegativity of every coefficient of its generalized Turánian.",
+      "statement": "Let $y=(y_k)_{k\\ge0}$ be a log-concave real sequence in the sense of Definition 1.1. Define the formal series\n\n$$\\widetilde y(\\mu;x)=\\sum_{k=0}^{\\infty}y_k\\,\\frac{(2\\mu)_k}{(\\mu)_k\\,k!}\\,x^k.$$\n\nIs this series coefficientwise log-concave on $\\mu>0$? Equivalently, for every real $\\mu>0$ and all nonnegative real shifts $\\alpha,\\beta$, is the coefficient of $x^m$ in\n\n$$\\widetilde y(\\mu+\\alpha;x)\\widetilde y(\\mu+\\beta;x)-\\widetilde y(\\mu;x)\\widetilde y(\\mu+\\alpha+\\beta;x)$$\n\nnonnegative for every integer $m\\ge0$?",
+      "title": "Karp–Zhang Conjecture 5.2 for the Pochhammer ratio series"
+    },
+    "zh": {
+      "contribution": "题面以有限柯西和明确了比值级数断言，覆盖每个次数和任意非负实数位移。",
+      "credit": "Dmitrii Karp 和 Yi Zhang 在 2023 年的 arXiv:2305.09029v1 提出这两个命题。所引 v3 第 5 节第 12 页的猜想 5.2 报告了两项的数值证据。TrureTuring 固定于 319003fd4fb142c40fd66dcc33ac1295944461b1 的 reciprocal_half 给出 Pochhammer 比值级数断言的完整形式化证明。",
+      "motivation": "Karp 和 Zhang 询问对数凹数列经过 Pochhammer 比值变换后，所得形式级数的广义 Turán 差式是否逐系数非负。",
+      "statement": "设 $y=(y_k)_{k\\ge0}$ 为定义 1.1 意义下的对数凹实数列。定义形式幂级数\n\n$$\\widetilde y(\\mu;x)=\\sum_{k=0}^{\\infty}y_k\\,\\frac{(2\\mu)_k}{(\\mu)_k\\,k!}\\,x^k.$$\n\n该级数在 $\\mu>0$ 上是否逐系数对数凹？等价地，对任意实数 $\\mu>0$、非负实数位移 $\\alpha,\\beta$ 及非负整数 $m$，下式中 $x^m$ 的系数是否都非负？\n\n$$\\widetilde y(\\mu+\\alpha;x)\\widetilde y(\\mu+\\beta;x)-\\widetilde y(\\mu;x)\\widetilde y(\\mu+\\alpha+\\beta;x).$$",
+      "title": "Karp–Zhang 猜想 5.2 的 Pochhammer 比值级数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-101829-248C-KarpZhangPochhammerRatioLogConcavity",
+  "review_scope": {
+    "boundary_cases": "Degree zero has zero Turánian since c₀(t)=1. A zero shift makes the two products equal, with k ↦ m−k exchanging the finite Cauchy factors when needed. The base parameter is strictly positive throughout.",
+    "correspondence": {
+      "conclusion": "The generalized Turánian coefficient is nonnegative at every natural degree.",
+      "correspondence": "Expanding the finite coefficient at degree m in each product gives exactly turanianCoeff, with the same factors and factorials. The two language renderings describe the same formal series and sign.",
+      "definitions": "The first §5 display gives the reciprocal Pochhammer weight. Definition 1.1 gives all four clauses of IsLogConcave. Equation (2) gives the subtraction order and shifts for turanianCoeff.",
+      "hypotheses": "The sequence is real, nonnegative, nontrivial, adjacent log-concave, and supported on an integer interval. The base is μ>0 and the shifts are α,β≥0.",
+      "reviewer": "site-review-pF9wyzFz5_OCv1JuJ9Gv1_2ZfkyAz-N13D-6W_unGrg",
+      "scope": "This target is the assertion for the first series ỹ in the displayed formulas preceding Conjecture 5.2. The conjecture also includes a separate assertion for the Gamma-ratio series ŷ.",
+      "source_statement": "Dmitrii Karp and Yi Zhang, arXiv:2305.09029v3, §5, Conjecture 5.2, p. 12, the assertion for ỹ. Equation (2) and Definition 1.1 are on pp. 1–2."
+    },
+    "dependencies": "Mathlib ascPochhammer evaluated over ℝ, Nat.factorial, real arithmetic and Finset.range. The target itself imports Mathlib.",
+    "domains": "The sequence is indexed by ℕ and takes values in ℝ. μ, α and β are real, and m ranges over ℕ including zero. Formal Cauchy coefficients require no convergence hypothesis.",
+    "nonvacuity": "The constant sequence yₖ=1 satisfies all conditions. At μ=α=β=1 and m=2, the coefficient is 1/12, using c₀(t)=1, c₁(t)=2 and c₂(t)=(2t+1)/(t+1).",
+    "preparer": "site-publication-280cfdd8908f786c18ae1a2e7333fb49087eb812",
+    "reviewer": "site-review-pF9wyzFz5_OCv1JuJ9Gv1_2ZfkyAz-N13D-6W_unGrg",
+    "source_sha256": "1fac97cfed989f7972140293e5e3d30c075cc7c2b0febf69d728f084335e9910",
+    "target_digest": "1128978f2600537c8f2c7071e038d62e71a4a56e074fcd46477ee42222c93fa7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitrii Karp",
+      "Yi Zhang"
+    ],
+    "locator": "arXiv:2305.09029v3, §5, Conjecture 5.2, p. 12, reciprocal Pochhammer series. See also Definition 1.1, p. 2, and equation (2), p. 1.",
+    "path": "README.md",
+    "prior_credit": "Karp and Zhang posed the assertion and reported numerical evidence. The TrureTuring development at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the full reciprocal-series assertion in Lean as D5.S3.Analytic.KarpZhangReciprocal.Result.reciprocal_half.",
+    "revision": "280cfdd8908f786c18ae1a2e7333fb49087eb812",
+    "sha256": "1fac97cfed989f7972140293e5e3d30c075cc7c2b0febf69d728f084335e9910"
+  },
+  "source_digest": "1fac97cfed989f7972140293e5e3d30c075cc7c2b0febf69d728f084335e9910",
+  "sources": {
+    "README.md": {
+      "sha256": "1fac97cfed989f7972140293e5e3d30c075cc7c2b0febf69d728f084335e9910"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\n/-- The sequence conditions in Karp and Zhang's Definition 1.1. -/\ndef KarpZhangRatio.IsLogConcave (y : ℕ → ℝ) : Prop :=\n  (∀ k, 0 ≤ y k) ∧\n  (∃ k, y k ≠ 0) ∧\n  (∀ k, 1 ≤ k → y (k - 1) * y (k + 1) ≤ y k ^ 2) ∧\n  (∀ N, y N = 0 → (∀ i, y (N + i) = 0) ∨ (∀ i ≤ N, y (N - i) = 0))\n\n/-- The Pochhammer ratio `(2t)_k / ((t)_k k!)`. -/\nnoncomputable def KarpZhangRatio.coeff (k : ℕ) (t : ℝ) : ℝ :=\n  (ascPochhammer ℝ k).eval (2 * t) /\n    ((ascPochhammer ℝ k).eval t * (k.factorial : ℝ))\n\n/-- The degree-`m` coefficient of the generalized Turánian in equation (2). -/\nnoncomputable def KarpZhangRatio.turanianCoeff (y : ℕ → ℝ) (μ α β : ℝ) (m : ℕ) : ℝ :=\n  ∑ k ∈ range (m + 1), y k * y (m - k) *\n    (KarpZhangRatio.coeff k (μ + α) * KarpZhangRatio.coeff (m - k) (μ + β) -\n      KarpZhangRatio.coeff k μ * KarpZhangRatio.coeff (m - k) (μ + α + β))\n\n/-- The reciprocal-series assertion of Karp and Zhang's Conjecture 5.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ y : ℕ → ℝ, KarpZhangRatio.IsLogConcave y →\n    ∀ μ α β : ℝ, 0 < μ → 0 ≤ α → 0 ≤ β →\n      ∀ m : ℕ, 0 ≤ KarpZhangRatio.turanianCoeff y μ α β m\n",
+    "state": "preparing",
+    "target_digest": "1128978f2600537c8f2c7071e038d62e71a4a56e074fcd46477ee42222c93fa7"
+  },
+  "target_id": "proposition"
+}
